@@ -42,18 +42,18 @@ Each assignment is self-contained within its own directory, including raw datase
 * **[Assignment 12: Multiple Linear Regression & Feature Selection (Auto MPG)](Assignment_12_Multiple_Regression/)**  
   * *Focus:* Multiple linear regression workflow using `scikit-learn`, data cleaning and categorical string extraction with lambda expressions, categorical encoding via `pd.get_dummies()`, feature scaling with `StandardScaler`, correlation analysis, automated feature selection using `SelectKBest` with `mutual_info_regression`, dynamic $k$-feature iterative evaluation via `for` loops, model performance tracking ($R^2$ train vs test scores), and evaluation of optimal model complexity.
 * **[Case Study 01: U.S. Maple Syrup Production & Sustainability Analysis](Case_Study_01_Maple_Syrup/)**  
-  - *Focus:* End-to-end data analytics case study aligned with UN Sustainable Development Goal 15 (Life on Land) using USDA NASS Quick Stats data (2012, 2013 proxy, and 2017); filtering state-level `TOTAL` aggregates, reshaping wide/long tables (`.melt()`, `.pivot()`), multi-chart exploratory visualization (pie, bar, scatter, pairplot, and condensed correlation heatmaps), simple linear regression modeling with `scikit-learn`, and environmental policy recommendations.
+  * *Focus:* End-to-end data analytics case study aligned with UN Sustainable Development Goal 15 (Life on Land) using USDA NASS Quick Stats data (2012, 2013 proxy, and 2017); filtering state-level `TOTAL` aggregates, reshaping wide/long tables (`.melt()`, `.pivot()`), multi-chart exploratory visualization (pie, bar, scatter, pairplot, and condensed correlation heatmaps), simple linear regression modeling with `scikit-learn`, and environmental policy recommendations.
 * **[Case Study 02: Strategic KPI Dashboard: Apple Inc. vs. Alphabet & Meta (2019–2021)](Case_Study_02_KPI_Dashboard/)**  
-  - *Focus:* Executive financial benchmarking from the perspective of Apple's CIO using SEC EDGAR 10-K filings (36 baseline observations across Profit, Sales, Assets, and Equity); computing efficiency ratios (ROS, ROA, ROE) and three-year growth metrics (Dollar, Percent, and Return Growth) in `pandas`, reshaping multi-index tables into PDF-safe flat summary views, and building standardized 2×2 Seaborn/Matplotlib trend and market-share dashboards.
-* *(The Final Capstone Project will be added here upon completion.)*
-  
+  * *Focus:* Executive financial benchmarking from the perspective of Apple's CIO using SEC EDGAR 10-K filings (36 baseline observations across Profit, Sales, Assets, and Equity); computing efficiency ratios (ROS, ROA, ROE) and three-year growth metrics (Dollar, Percent, and Return Growth) in `pandas`, reshaping multi-index tables into PDF-safe flat summary views, and building standardized 2×2 Seaborn/Matplotlib trend and market-share dashboards.  
+* **[Final Capstone Project: Future-Proof Careers in the Age of AI (2025–2035)](Final_Project_Future_Proof_Careers/)**  
+  * *Focus:* End-to-end labor market study merging U.S. BLS Employment Projections (Table 1.2) with 305,389 O\*NET Work Context records; data quality auditing (`Scale ID` filtering and removing 11,491 suppressed estimates), SOC taxonomy alignment across 760 clean occupations, feature engineering of a composite **AI Resilience Index**, correlation screening ($r = 0.29$), multi-chart Seaborn/Matplotlib visualizations (heatmap, quadrant scatter, diverging bar, donut, and melted work-context profile), and executive reporting.
 ---
 
 ## How to Navigate & Run
 
 1. Clone the repository to your local machine:
    ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/python_data_analytics.git
+   git clone https://github.com/your-username/python_data_analytics.git
    ```
 2. Navigate to any assignment folder:
    ```bash
