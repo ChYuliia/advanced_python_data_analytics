@@ -1,103 +1,115 @@
-# Case Study 02: Strategic KPI Dashboard: Apple Inc. vs. Alphabet & Meta (2019–2021)
+# Final Capstone Project: Future-Proof Careers in the Age of AI and Automation (2025–2035)
 
-This case study focuses on designing and implementing an executive financial benchmarking workflow and visual KPI dashboard using Python's `pandas`, `seaborn`, and `matplotlib` libraries. Prepared from the perspective of the Chief Information Officer (CIO) of Apple, Inc., the analysis evaluates Apple's three-year financial performance (2019–2021) against primary industry competitors Alphabet, Inc. (Google) and Meta Platforms, Inc. (Facebook). Using publicly available U.S. Securities and Exchange Commission (SEC) EDGAR Form 10-K filings, the workflow transforms 36 core financial observations into efficiency ratios (ROS, ROA, ROE), three-year growth indicators, a PDF-safe executive summary table, and standardized 2×2 trend and market-share visualizations.
+This capstone project presents an end-to-end U.S. labor market analysis using Python's `pandas`, `seaborn`, and `matplotlib` libraries. Combining official 10-year employment projections from the U.S. Bureau of Labor Statistics (BLS) with standardized workplace task ratings from the O\*NET Database, the study investigates which U.S. occupations are projected to grow while remaining resilient to AI and automation through 2035, and what education credentials are required to enter them. After auditing 305,389 raw O\*NET records and aligning federal SOC taxonomies across 760 clean occupations, the workflow engineers a composite **AI Resilience Index**, screens 55 work-context correlations, and delivers a standardized suite of executive visualizations and policy recommendations.
 
 ---
 
 ## Technical Stack & Environment
 
 - **Language:** Python 3.9+
-- **Libraries:** `pandas`, `seaborn`, `matplotlib`
-- **Environment:** Jupyter Notebook (`.ipynb`) & Exported PDF Executive Report
-- **Reference Curriculum:** CIS 2267 / Murach's Python for Data Analysis (Sinclair Community College)
+- **Libraries:** `pandas`, `seaborn`, `matplotlib`, `textwrap`
+- **Environment:** Jupyter Notebook (`.ipynb`) & Exported PDF Research Report
+- **Reference Curriculum:** CSC 2267 / Murach's Python for Data Analysis (Sinclair Community College)
 
 ---
 
 ## Dataset Overview
 
-- **Source:** U.S. Securities and Exchange Commission (SEC) EDGAR Database — Corporate Form 10-K Annual Reports (six Form 10-K filings total, two per company, accessed June 2022)
-- **Dataset:** `Dataset KPI Long.csv` — normalized long-format table containing **36 baseline observations** (3 companies × 3 years × 4 financial attributes) with zero missing values
-- **Dimensions & Metrics:**
-  - `Who`: Company identifier (`Apple`, `Alpha`, `Meta`)
-  - `What`: Core financial statement attribute measured in millions of USD (`Profit`, `Sales`, `Assets`, `Equity`)
-  - `Year`: Fiscal reporting year (`2019`, `2020`, `2021`)
-  - `Data`: Reported dollar figure (USD millions)
+- **Sources:**
+  - **U.S. Bureau of Labor Statistics (BLS)** — *Employment Projections (2025–2035), Table 1.2* (*Public Domain*): 1,117 raw rows (831 detailed line-item occupations) with 10-year employment projections, annual average openings, and typical entry-level education requirements.
+  - **O\*NET Database** — *Work Context* (*CC BY 4.0*, U.S. Department of Labor/ETA): 305,389 raw records measuring 57 workplace characteristics across 911 O\*NET-SOC occupations.
+- **Datasets:**
+  - `data/occupation.xlsx` — Raw BLS Table 1.2 employment projections.
+  - `data/Work Context.xlsx` — Raw O\*NET Work Context ratings.
+- **Merged Analytical Dataset (`df`):**
+  - **760 detailed U.S. occupations** across 22 Major Occupational Groups with **zero missing values** across all target variables.
 
 ---
 
 ## Analytical Methods & Highlights
 
-1. **Data Inspection & Brand Styling Standardization:**
-   - Verified data completeness, schema types, and observation counts (`36` non-null entries) via `.info()` and `display()`.
-   - Established consistent brand color constants (`#00B050` green for Apple, `#2F75B5` blue for Alphabet, `#C55A11` brown for Meta) and categorical ordering (`pd.Categorical`) across all tables and charts.
+1. **Data Quality Audit & Standardization:**
+   - Audited all 305,389 O\*NET records to resolve mixed measurement scales (`CXP`, `CX`, `CTP`, `CT`), filtering strictly to `Scale ID == 'CX'` summary mean scores (1–5 scale).
+   - Identified and removed **11,491** statistically unreliable estimates (`Recommend Suppress == 'Y'`).
+   - Truncated 10-character O\*NET-SOC sub-codes (e.g., `15-2051.00`) to 7-character BLS SOC codes (`15-2051`), averaged sub-occupations via `pivot_table(..., aggfunc='mean')`, and mapped all occupations to their 22 Major Occupational Groups.
+   - Standardized a unified project color palette (`#2E86AB` blue for Future-Proof/Growing, `#D64550` red for High-Risk/Declining, `#F18F01` orange for Non-4-Year Degree pathways) via global constants.
 
-2. **Efficiency Ratio Engineering (`Return on`):**
-   - Computed three core profitability-to-resource efficiency KPIs for 2019–2021 using vectorized index alignment (`(Profit / Attribute) * 100`, rounded to whole percentages):
-     - **Return on Sales (ROS):** Net income generated per dollar of revenue.
-     - **Return on Assets (ROA):** Net income generated per dollar of total assets.
-     - **Return on Equity (ROE):** Net income generated per dollar of shareholders' equity.
+2. **Feature Engineering (`AI Resilience Index`):**
+   - Synthesized five core O\*NET work-context metrics (1–5 scale) into a single composite index:
+     - **Human Advantage:** Mean of *Freedom to Make Decisions*, *Determine Tasks, Priorities and Goals*, and *Contact With Others*.
+     - **Automation Risk:** Mean of *Degree of Automation* and *Importance of Repeating Same Tasks*.
+     - **AI Resilience Index:** `Human Advantage - Automation Risk` (economy-wide median: **1.45**, range **-0.47** to **3.09**).
 
-3. **Three-Year Growth Analysis (2019 to 2021):**
-   - Calculated **Dollar Growth** (`2021 - 2019`), **Percent Growth** (`(2021 - 2019) / 2019 * 100`), and **Return Growth** in percentage points (`2021 Return % - 2019 Return %`) across all attributes.
-   - Consolidated baseline dollar figures and derived KPIs into a unified long-format table (`kpi_enriched`) and reshaped it via `.pivot()` with flattened single-level column headers for clean LaTeX/PDF rendering.
+3. **Correlation Screening & Segmentation:**
+   - Screened all 55 reliable O\*NET metrics against 10-year projected job growth using `.corr()`, confirming that the composite **AI Resilience Index** (`r = 0.29`) outperforms any individual work-context factor (`r = 0.20–0.25`).
+   - Segmented the labor market using the economy median (`1.45`) into **Future-Proof Roles** (`139` occupations, growth `>= 5%`, `2,514.4k` annual openings) and **High-Risk Roles** (`89` occupations, growth `<= -5%`).
 
-4. **Executive Trend & Market-Share Visualizations (2×2 Grids):**
-   - **Profit & Efficiency Trend Dashboard:** Built a 2×2 Seaborn/Matplotlib line grid (`Profit ($mils)`, `Return on Assets`, `Return on Sales`, `Return on Equity`) featuring custom y-axis tick intervals (`20,000`, `10%`, `10%`, `50%`), solid vs. dashed competitor line styling, a highlighted green border around `Return on Equity`, and a shared legend.
-   - **Market Share Comparison Dashboard:** Built a 2×2 pie chart grid comparing 2019 vs. 2021 combined three-company shares of `Sales` and `Profit`, with Apple's wedge exploded (`explode=[0.08, 0, 0]`) for visual emphasis.
+4. **Executive Data Visualizations (300 DPI):**
+   - **Chart 1 (`chart1_correlation.png`):** Condensed diverging Seaborn `heatmap()` (`RdBu`, centered at 0) comparing correlation strengths with 10-year job growth.
+   - **Chart 2 (`chart2_relplot.png`):** Quadrant bubble map (`sns.relplot()`) plotting all 22 Major Occupational Groups by Average AI Resilience vs. Median Projected Growth, sized by annual openings.
+   - **Chart 3 (`chart3_top10_contrast.png`):** Diverging horizontal bar chart (`sns.catplot()`) contrasting the Top 10 Future-Proof roles against the Top 10 High-Risk roles.
+   - **Charts 4A & 4B (`chart4_pie.png`, `chart4_education_bars.png`):** Donut chart and color-coded horizontal bar chart breaking down annual openings by entry-level education credential.
+   - **Chart 5 (`chart5_work_context.png`):** Grouped bar chart built on `pd.melt()` long-format data comparing average O\*NET work-context profiles between Future-Proof and High-Risk segments.
 
 5. **Key Strategic Findings:**
-   - **Capital Efficiency Leadership:** Apple generated the highest absolute profit (**$94,680M** in 2021, up **+71%** from **$55,256M** in 2019) and dominated peer efficiency in **ROA** (**27%** vs. **24%** for Meta and **21%** for Alphabet) and **ROE**, which more than doubled from **61%** in 2019 to **150%** in 2021 (compared to **32%** for Meta and **30%** for Alphabet).
-   - **Market Share Dynamics:** While Apple expanded total sales by **+41%** (**$105,643M**), its share of combined three-company sales shifted from **53%** in 2019 to **49%** in 2021, and its combined profit share moved from **51%** to **45%** as Alphabet (**+121%** profit growth) and Meta (**+113%** profit growth) grew at faster percentage rates.
+   - **Low Resilience Aligns with Job Decline:** The two lowest-resilience sectors—**Office & Administrative Support** (`0.78`) and **Production** (`0.85`)—are also the fastest-declining major groups (**-5.60%** and **-3.55%** median growth, respectively).
+   - **Autonomy Protects Jobs More Than Human Contact Alone:** Both Future-Proof and High-Risk roles involve frequent human contact (**4.48** vs. **4.14**). True resilience is driven by **Decision Freedom** (**4.31** vs. **3.67**), **Task Autonomy** (**4.21** vs. **3.68**), and lower **Routine Tasks** (**2.98** vs. **3.68**) and **Automation Degree** (**1.77** vs. **2.45**).
+   - **A 4-Year Degree Is Not a Prerequisite:** Across the 139 Future-Proof occupations (**2.51M** annual openings), **49.3%** of all openings (**1.24M/year**) do **not** require a four-year bachelor's degree, highlighting high-demand pathways through associate degrees, postsecondary awards, and hands-on training.
 
 ---
 
 ## Repository Structure
 
 ```text
-Case_Study_02_KPI_Dashboard/
+Final_Project_Future_Proof_Careers/
 ├── data/
-│   └── Dataset KPI Long.csv                # SEC EDGAR 10-K financial dataset (36 observations, 2019–2021)
+│   ├── occupation.xlsx                        # BLS Employment Projections (2025–2035), Table 1.2
+│   └── Work Context.xlsx                      # O*NET Work Context database (305,389 records)
 ├── docs/
-│   └── KPI_Case_Study.pdf                  # Exported executive KPI dashboard report
+│   ├── Final_Project.pdf                      # Exported notebook PDF
+│   ├── Research_Report.pdf                    # Written executive research report
+│   └── Future_Proof_Careers_Presentation.pptx # Executive slide deck (if included)
+├── images/
+│   ├── chart1_correlation.png                 # Correlation screening heatmap
+│   ├── chart2_relplot.png                     # 22 Major Occupational Groups quadrant map
+│   ├── chart3_top10_contrast.png              # Top 10 Future-Proof vs. High-Risk roles
+│   ├── chart4_pie.png                         # Degree vs. non-degree share donut chart
+│   ├── chart4_education_bars.png              # Annual openings by detailed education level
+│   └── chart5_work_context.png                # Melted O*NET work-context profile comparison
 ├── notebooks/
-│   └── KPI_Case_Study.ipynb                # Executed Jupyter notebook workflow
+│   └── Final_Project.ipynb                    # Executed Jupyter notebook workflow
 └── README.md
 ```
 ---
 
 ### Workflow Summary & Key Learnings
 
-- **Data Ingestion & Schema Verification:** Loaded the SEC EDGAR 10-K dataset (`Dataset KPI Long.csv`, 36 baseline observations across 3 companies, 3 years, and 4 attributes), verified data types and completeness with `.info()` and `display()`, and established consistent brand color constants (`#00B050`, `#2F75B5`, `#C55A11`) and categorical ordering (`pd.Categorical`).
-
-- **Efficiency Ratio Engineering (`Return on`):** Extracted `Profit` series via `.query()` and `.set_index()` to compute Return on Sales (ROS), Return on Assets (ROA), and Return on Equity (ROE) as `(Profit / Attribute) * 100`, rounding results to whole percentages across 2019–2021.
-
-- **Three-Year Growth Computation (2019 to 2021):** Sliced 2019 and 2021 baseline figures and efficiency ratios to calculate absolute **Dollar Growth** (`2021 - 2019`), relative **Percent Growth** (`(2021 - 2019) / 2019 * 100`), and **Return Growth** in percentage points (`2021 Return % - 2019 Return %`).
-
-- **Data Consolidation & PDF-Safe Reshaping:** Combined baseline dollar figures and derived KPIs with `pd.concat()`, reshaped the dataset into an executive summary table using `.pivot()`, flattened MultiIndex column headers (`f"{metric}_{year}"`), and formatted numeric values with thousand commas and `%` signs while preserving blank cells for non-applicable profit return rows.
-
-- **2×2 Trend & Market-Share Visualizations:** Built a 2×2 Seaborn/Matplotlib line grid (`Profit ($mils)`, `Return on Assets`, `Return on Sales`, `Return on Equity`) with custom y-axis tick steps (`20,000`, `10%`, `10%`, `50%`), dashed competitor lines, and a green highlight border around `Return on Equity`, alongside a 2×2 pie chart grid with Apple's slice exploded (`explode=[0.08, 0, 0]`) and shared legends.
-
-- **Executive Synthesis & Strategic Takeaways:** Translated quantitative findings into actionable CIO-level conclusions, demonstrating Apple's unmatched capital efficiency (ROE rising from **61%** to **150%**, ROA reaching **27%**, and profit growing **+71%** to **$94,680M**) while identifying market-share shifts in combined sales (**53%** to **49%**) and profit (**51%** to **45%**) driven by faster percentage expansion at Alphabet (**+121%** profit growth) and Meta (**+113%** profit growth)
+- **Data Quality Auditing & Cleaning:** Audited 305,389 raw O\*NET records to separate incompatible measurement scales (`CXP`, `CX`, `CTP`, `CT`), dropped 11,491 suppressed estimates (`Recommend Suppress == 'Y'`), and isolated 831 detailed BLS `Line item` occupations while extracting 22 Major Occupational Groups from `-0000` summary rows.
+- **Cross-Source Taxonomy Alignment:** Truncated 10-character O\*NET-SOC sub-codes (`15-2051.00`) to 7-character BLS SOC codes (`15-2051`), reshaped 55 reliable `CX` metrics via `pivot_table(..., aggfunc='mean')`, and merged both sources into a clean 760-occupation dataset with zero missing values.
+- **Composite Feature Engineering:** Constructed the **AI Resilience Index** (`Human Advantage - Automation Risk`) from five standardized O\*NET metrics, validating via `.corr()` across all 55 factors that the composite index (`r = 0.29`) outperforms any individual work-context metric (`r = 0.20–0.25`).
+- **Labor Market Segmentation & Reshaping:** Segmented occupations around the economy-wide median resilience (`1.45`) using `.query()`, aggregated annual openings across entry-level education tiers via `.groupby().agg()`, and reshaped work-context profiles into long format with `pd.melt()`.
+- **Standardized Executive Visualizations:** Applied global color constants (`#2E86AB`, `#D64550`, `#F18F01`) across five 300-DPI Seaborn/Matplotlib charts—including a diverging correlation heatmap, a 22-sector quadrant bubble map, a Top 10 contrast bar chart, a degree-share donut chart paired with color-coded education bars, and a grouped work-context profile.
+- **Executive Synthesis & Policy Takeaways:** Translated statistical findings into actionable recommendations for workers, students, and educators—highlighting that **49.3%** (**1.24M/year**) of openings in Future-Proof roles require no four-year degree and that independent judgment and autonomy, rather than human contact alone, drive long-term resilience.
 
 ---
+
 ### How to Run
 
 1. Open **Anaconda Prompt** (or your standard terminal/Command Prompt).
-
-2. Navigate to the case study directory:
+2. Navigate to the project directory:
    ```bash
-   cd Case_Study_02_KPI_Dashboard
+   cd Final_Project_Future_Proof_Careers
    ```
 3. Launch Jupyter Notebook:
    ```bash
    jupyter notebook
    ```
-4. In the browser window that opens automatically, navigate to the `notebooks/` folder and open `KPI_Case_Study.ipynb`.
+4. In the browser window that opens automatically, navigate to the `notebooks/` folder and open `Final_Project_Yuliia_Chernysheva.ipynb`.
+5. Run all cells sequentially (**Kernel → Restart & Run All**) to ingest the BLS and O\*NET datasets (`data/occupation.xlsx` and `data/Work Context.xlsx`), perform the data quality audit, engineer the **AI Resilience Index**, generate all summary tables, and render the five 300-DPI visualizations.
 
-5. Run all cells sequentially to ingest the SEC EDGAR 10-K dataset (Dataset KPI Long.csv), compute efficiency ratios (ROS, ROA, ROE) and three-year growth indicators (Dollar, Percent, and Return Growth), generate the PDF-safe summary table, and render the 2×2 trend and market-share visualizations.
 ---
 
 ### Data Source & Attribution
 
-- **Source:** U.S. Securities and Exchange Commission (SEC) EDGAR Database — Corporate Form 10-K Annual Reports (https://www.sec.gov/edgar/)
-- **Scope & Governance:** Publicly available domain financial figures extracted from six corporate Form 10-K filings (two annual reports per company for Apple, Inc., Alphabet, Inc., and Meta Platforms, Inc., covering fiscal years 2019–2021, accessed June 2022).
+- **BLS Source:** U.S. Bureau of Labor Statistics (BLS) — *Employment Projections (2025–2035), Table 1.2: Employment by Detailed Occupation* (https://www.bls.gov/emp/). *Public Domain*.
+- **O\*NET Source:** National Center for O\*NET Development — *O\*NET Database: Work Context (`Work Context.xlsx`)*, U.S. Department of Labor, Employment and Training Administration (USDOL/ETA) (https://www.onetcenter.org/database.html). Licensed under *CC BY 4.0*.
